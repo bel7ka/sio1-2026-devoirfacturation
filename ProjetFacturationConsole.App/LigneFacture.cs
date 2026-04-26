@@ -14,4 +14,10 @@ public class LigneFacture
         this.prixUnitaireHT = prixUnitaireHT;
         this.tauxTVA = tauxTVA;
     }
+    public decimal CalculerTotalHT() => quantite * prixUnitaireHT;
+
+    public decimal CalculerMontantTVA() => CalculerTotalHT() * (tauxTVA / 100);
+
+    public decimal CalculerTotalTTC() => CalculerTotalHT() + CalculerMontantTVA();
+    
 }
